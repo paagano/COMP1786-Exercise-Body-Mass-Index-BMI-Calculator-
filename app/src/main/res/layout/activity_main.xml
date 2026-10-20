@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F7FB"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:paddingBottom="16dp"
+    android:scrollbars="vertical"
+    android:fadeScrollbars="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="24dp">
+
+        <!-- ============================= -->
+        <!-- Header                        -->
+        <!-- ============================= -->
+
+        <!-- Main application title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/bmi_title"
+            android:textColor="#1746A2"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Application author and my student identification -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/bmi_app_author"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <!-- Brief explanation of the calculator -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/bmi_subtitle"
+            android:textColor="#64748B"
+            android:textSize="14sp" />
+
+        <!-- ============================= -->
+        <!-- Measurement card -->
+        <!-- ============================= -->
+
+        <!-- Groups the measurement fields, validation message and actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Heading for the measurement section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/measurements_heading"
+                android:textColor="#172554"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!-- Weight input -->
+            <!-- Descriptive label associated with the weight input -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:labelFor="@id/weightEditText"
+                android:text="@string/weight_label"
+                android:textColor="#334155"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Weight field and unit selector arranged horizontally -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Accepts the user's weight measurement -->
+                <EditText
+                    android:id="@+id/weightEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:autofillHints=""
+                    android:hint="@string/weight_hint"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:maxLines="1"
+                    android:padding="10dp"
+                    android:textColor="#172554"
+                    android:textSize="16sp" />
+
+                <!-- Allows selection between kilograms and pounds -->
+                <Spinner
+                    android:id="@+id/weightUnitSpinner"
+                    android:layout_width="96dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/weight_unit_description"
+                    android:entries="@array/weight_units"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+            <!-- Height input -->
+            <!-- Descriptive label associated with the height input -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:labelFor="@id/heightEditText"
+                android:text="@string/height_label"
+                android:textColor="#334155"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Height field and unit selector arranged horizontally -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Accepts centimetres, metres or feet/inches -->
+                <EditText
+                    android:id="@+id/heightEditText"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:autofillHints=""
+                    android:hint="@string/height_cm_hint"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:maxLines="1"
+                    android:padding="10dp"
+                    android:textColor="#172554"
+                    android:textSize="16sp" />
+
+                <!-- Allows selection between cm, m and ft/in -->
+                <Spinner
+                    android:id="@+id/heightUnitSpinner"
+                    android:layout_width="96dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/height_unit_description"
+                    android:entries="@array/height_units"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+            <!-- Validation message -->
+            <!-- Displays input errors without interrupting the user with a dialog -->
+            <TextView
+                android:id="@+id/errorTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="#B91C1C"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <!-- Actions -->
+            <!-- Calculates BMI and displays the result card -->
+            <Button
+                android:id="@+id/calculateButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
+                android:backgroundTint="#2563EB"
+                android:text="@string/calculate_bmi"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Clears measurements, validation messages and previous results -->
+            <Button
+                android:id="@+id/resetButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#E2E8F0"
+                android:text="@string/reset_bmi"
+                android:textColor="#1E293B"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- ============================= -->
+        <!-- Result card                   -->
+        <!-- ============================= -->
+
+        <!-- Shows the calculated BMI, category and explanatory advice -->
+        <!-- Initially hidden until a valid BMI calculation is completed -->
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#FFFFFF"
+            android:elevation="3dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:visibility="gone">
+
+            <!-- Identifies the numerical result -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/your_bmi"
+                android:textColor="#64748B"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Displays the calculated BMI to two decimal places -->
+            <TextView
+                android:id="@+id/bmiValueTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="0.00"
+                android:textColor="#1746A2"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <!-- Displays the BMI category with colour-coded feedback -->
+            <TextView
+                android:id="@+id/bmiCategoryTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:padding="10dp"
+                android:textColor="#166534"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Explains the meaning of the BMI category -->
+            <TextView
+                android:id="@+id/bmiAdviceTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="#64748B"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- ============================= -->
+        <!-- BMI Reference Guide           -->
+        <!-- ============================= -->
+
+        <!-- Introduces the adult BMI classification ranges -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/bmi_reference_heading"
+            android:textColor="#172554"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- Underweight reference range: BMI below 18.5 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#DBEAFE"
+            android:padding="10dp"
+            android:text="@string/bmi_underweight"
+            android:textColor="#1D4ED8"
+            android:textSize="13sp" />
+
+        <!-- Normal weight reference range: BMI 18.5 to below 25 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="#DCFCE7"
+            android:padding="10dp"
+            android:text="@string/bmi_normal"
+            android:textColor="#166534"
+            android:textSize="13sp" />
+
+        <!-- Overweight reference range: BMI 25 to below 30 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="#FEF3C7"
+            android:padding="10dp"
+            android:text="@string/bmi_overweight"
+            android:textColor="#92400E"
+            android:textSize="13sp" />
+
+        <!-- Obesity reference range: BMI 30 and above -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="#FEE2E2"
+            android:padding="10dp"
+            android:text="@string/bmi_obesity"
+            android:textColor="#991B1B"
+            android:textSize="13sp" />
+
+        <!-- Clarifies that BMI is a screening measure, not a diagnosis -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:text="@string/bmi_disclaimer"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+</ScrollView>

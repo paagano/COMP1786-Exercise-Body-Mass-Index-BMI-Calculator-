@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">BMICalculator</string>
+    <string name="bmi_title">BMI CALCULATOR</string>
+    <string name="bmi_app_author">By Philip Agano - Banner ID: 1461592.</string>
+    <string name="bmi_subtitle">Enter your measurements to calculate your Body Mass Index (BMI).</string>
+    <string name="measurements_heading">Your Measurements</string>
+    <string name="weight_label">Weight</string>
+    <string name="height_label">Height</string>
+    <string name="weight_hint">e.g. 70</string>
+    <string name="height_cm_hint">e.g. 175</string>
+    <string name="height_m_hint">e.g. 1.75</string>
+    <string name="weight_unit_description">Weight Unit</string>
+    <string name="height_unit_description">Height Unit</string>
+    <string name="calculate_bmi">Calculate BMI</string>
+    <string name="reset_bmi">Reset Values</string>
+    <string name="your_bmi">YOUR BMI</string>
+    <string name="bmi_reference_heading">Adult BMI Reference Guide</string>
+    <string name="bmi_underweight">Below 18.5 — Underweight</string>
+    <string name="bmi_normal">18.5 – 24.9 — Normal Weight</string>
+    <string name="bmi_overweight">25.0 – 29.9 — Overweight</string>
+    <string name="bmi_obesity">30.0 and above — Obesity</string>
+    <string name="bmi_disclaimer">BMI is a screening measure, not a medical diagnosis.</string>
+
+    <string-array name="weight_units">
+        <item>kg</item>
+        <item>lb</item>
+    </string-array>
+
+    <string-array name="height_units">
+        <item>cm</item>
+        <item>m</item>
+        <item>ft/in</item>
+    </string-array>
+</resources>
